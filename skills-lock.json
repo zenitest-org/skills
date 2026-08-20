@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "zenitest": {
+      "source": "zenitest-org/skills",
+      "sourceType": "github",
+      "skillPath": "skills/zenitest/SKILL.md",
+      "computedHash": "0a62ef2f37b6f7e0ef0557fd733413e69914348a960ba17c95adedc5b24d7f5c"
+    }
+  }
+}
