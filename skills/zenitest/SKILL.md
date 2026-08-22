@@ -35,16 +35,16 @@ Each `.yaml` file defines a test case scenario with metadata and ordered steps.
 
 ### Schema Fields
 
-| Field | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `id` | `string` | **Yes** | Unique identifier in snake_case (e.g., `tc_saucedemo_login`) |
-| `title` | `string` | **Yes** | Human-readable title describing the test scenario |
-| `priority` | `string` | No | Priority tag: `P0`, `P1`, `P2` or `high`, `medium`, `low` |
-| `localURL` / `localUrl` | `string` | No (Web) | Local development URL (e.g., `http://localhost:3000`) |
-| `prodURL` / `prodUrl` | `string` | No (Web) | Base production URL for the target application |
-| `variables` | `map` | No | Key-value pairs for reusable test data referenced in steps |
-| `expectedResult` | `string` | **Yes** | Summary of the expected final outcome |
-| `steps` | `list` | **Yes** | Ordered list of actions and assertions |
+| Field                   | Type     | Required | Description                                                  |
+| :---------------------- | :------- | :------- | :----------------------------------------------------------- |
+| `id`                    | `string` | **Yes**  | Unique identifier in snake_case (e.g., `tc_saucedemo_login`) |
+| `title`                 | `string` | **Yes**  | Human-readable title describing the test scenario            |
+| `priority`              | `string` | No       | Priority tag: `P0`, `P1`, `P2` or `high`, `medium`, `low`    |
+| `localURL` / `localUrl` | `string` | No (Web) | Local development URL (e.g., `http://localhost:3000`)        |
+| `prodURL` / `prodUrl`   | `string` | No (Web) | Base production URL for the target application               |
+| `variables`             | `map`    | No       | Key-value pairs for reusable test data referenced in steps   |
+| `expectedResult`        | `string` | **Yes**  | Summary of the expected final outcome                        |
+| `steps`                 | `list`   | **Yes**  | Ordered list of actions and assertions                       |
 
 ---
 
@@ -53,16 +53,21 @@ Each `.yaml` file defines a test case scenario with metadata and ordered steps.
 Steps use simplified natural language keys:
 
 #### `navigate: <url | path>`
+
 Navigates the browser to a relative path or absolute URL (Web only).
+
 ```yaml
 - navigate: /login
 - navigate: https://example.com/checkout
 ```
 
 #### `act: <instruction>`
+
 Instructs the AI agent to interact with the UI (click, type, select, tap, scroll, press).
+
 - Supports variables: `${variableName}`
 - Supports secrets: `${secret.SECRET_KEY}`
+
 ```yaml
 - act: Type '${username}' into the 'Username' input field
 - act: Type '${secret.SAUCE_PASSWORD}' into the 'Password' field
@@ -71,7 +76,9 @@ Instructs the AI agent to interact with the UI (click, type, select, tap, scroll
 ```
 
 #### `validate: <condition>`
+
 Verifies visual elements, text contents, states, or layouts on screen.
+
 ```yaml
 - validate: Verify that the 'Products' header is displayed
 - validate: Cart badge displays count of '1'
@@ -85,21 +92,24 @@ Verifies visual elements, text contents, states, or layouts on screen.
 Each platform folder can contain a `config.yaml` to set default execution options:
 
 ### Web (`zenitests/web/config.yaml`)
+
 ```yaml
-browser: chromium      # Options: chromium, chrome, firefox, safari
+browser: chromium # Options: chromium, chrome, firefox, safari
 localURL: http://localhost:3000
 prodURL: https://www.saucedemo.com
 parallel: 2
 ```
 
 ### iOS (`zenitests/ios/config.yaml`)
+
 ```yaml
-bundlePath: sample-apps/build/Runner.ipa   # or .app for simulator
-device: iPhone 15 Pro
+bundlePath: sample-apps/build/Runner.ipa # or .app for simulator
+device: iPhone 17 Pro
 parallel: 1
 ```
 
 ### Android (`zenitests/android/config.yaml`)
+
 ```yaml
 bundlePath: sample-apps/build/app-debug.apk
 device: Pixel 7
@@ -111,6 +121,7 @@ parallel: 1
 ## 4. Complete Test Case Examples
 
 ### Web Test Example (`zenitests/web/tc_saucedemo_login.yaml`)
+
 ```yaml
 id: tc_saucedemo_login
 title: SauceDemo Authentication and Product Page Verification
@@ -132,6 +143,7 @@ steps:
 ```
 
 ### Mobile Test Example (`zenitests/android/tc_mobile_android_ecommerce.yaml`)
+
 ```yaml
 id: tc_mobile_android_ecommerce
 title: Android E-Commerce Checkout Workflow
@@ -168,12 +180,14 @@ Reference them inside step actions using `${secret.KEY_NAME}`.
 Execute tests and manage sessions via `zenitest`:
 
 ### Authentication
+
 ```bash
 # Save API key to ~/.zenitest/config.json
 zenitest auth <api_key>
 ```
 
 ### Running Tests
+
 ```bash
 # Run all test cases in zenitests/
 zenitest run
@@ -193,16 +207,18 @@ zenitest run --dir ./custom-tests --parallel 4
 
 # Run mobile tests with explicit app bundle
 zenitest run --platform android --bundle ./build/app-debug.apk
-zenitest run --platform ios --bundle ./build/Runner.ipa --device "iPhone 15 Pro"
+zenitest run --platform ios --bundle ./build/Runner.ipa --device "iPhone 17 Pro"
 ```
 
 ### Local Executor Client (Tunnel Mode)
+
 ```bash
 # Start local Playwright executor client for local browser sessions
 zenitest client
 ```
 
 ### Inspect Execution Reports
+
 ```bash
 # Retrieve summary report for a specific run number
 zenitest report <run_number>
